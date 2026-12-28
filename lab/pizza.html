@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza temple</title>
+<meta name="claude:search" content="Pizza temple: a small interactive WebXR scene built with A-Frame. Drag to look around, or open it in a VR headset.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../vendor/aframe-1.8.0.min.js"></script>
+</head>
+<body>
+<div class="bar"><a href="../index.html#lab">Back to the lab</a></div>
+<div class="note"><h1>Pizza temple</h1><p>Monks and a turning pizza, from the old Virtual Reality Pizza home page. Drag to look around.</p></div>
+<script src="fit.js"></script>
+<a-scene background="color:#ffb8d2" fog="type:linear;color:#ffb8d2;near:10;far:34" loading-screen="enabled:false">
+<a-assets timeout="20000"><a-asset-item id="pie" src="media/pizza.gltf"></a-asset-item><a-asset-item id="monk" src="media/Monk_Praying.glb"></a-asset-item></a-assets>
+<a-entity light="type:ambient;intensity:2"></a-entity><a-entity light="type:directional;intensity:2" position="2 5 3"></a-entity>
+<a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+<a-plane rotation="-90 0 0" width="80" height="80" color="#ff8ab5"></a-plane>
+<a-entity position="0 2.1 -4" rotation="65 0 0"><a-entity animation="property:rotation;to:0 -360 0;dur:9000;loop:true;easing:linear"><a-entity gltf-model="#pie" fit="size:2.4"></a-entity></a-entity></a-entity>
+<a-entity gltf-model="#monk" fit="size:1.8;ground:true" position="-2.6 0 -4.8" rotation="0 45 0"></a-entity>
+<a-entity gltf-model="#monk" fit="size:1.8;ground:true" position="2.6 0 -4.8" rotation="0 -45 0"></a-entity>
+</a-scene>
+</body>
+</html>

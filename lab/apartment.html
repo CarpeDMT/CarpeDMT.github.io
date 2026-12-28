@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apartment</title>
+<meta name="claude:search" content="Apartment: a small interactive WebXR scene built with A-Frame. Drag to look around, or open it in a VR headset.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../vendor/aframe-1.8.0.min.js"></script>
+</head>
+<body>
+<div class="bar"><a href="../index.html#lab">Back to the lab</a></div>
+<div class="note"><h1>Apartment</h1><p>A modelled apartment, rendered as a 360 walkthrough. Drag to look around.</p></div>
+<button class="go" id="play">Play 360 video</button>
+<a-scene loading-screen="enabled:false">
+<a-assets timeout="20000"><video id="clip" src="media/apartment.mp4" loop muted playsinline preload="auto"></video></a-assets>
+<a-videosphere src="#clip" rotation="0 -90 0"></a-videosphere>
+</a-scene>
+<script>
+{
+const v=document.getElementById('clip'),b=document.getElementById('play');
+// Muted video may start by itself; where the browser refuses, the button stays.
+const go=()=>v.play().then(()=>b.remove()).catch(()=>{});
+b.addEventListener('click',go);go();
+}
+</script>
+</body>
+</html>
