@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 // The town around the player, laid out from the positions in the Unity scene. Every building is made here from boxes and drawn signs.
 // The player stands at 0,0. The street runs along z.
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
@@ -75,5 +76,10 @@ export function town(scene) {
   const glass = ['#4f7f56', '#8a5a2a', '#6d8f97'].map(c => mat({ color: c, roughness: .25 })), bottles = [];
   const prof = [[0, 0], [.045, 0], [.05, .02], [.05, .16], [.02, .21], [.018, .27], [.024, .28], [0, .28]].map(p => new THREE.Vector2(...p)), bottleGeo = new THREE.LatheGeometry(prof, 10);
   for (const [i, [x, y, z]] of [[-5.4, .855, .6], [-5.5, .855, -.35], [-5.55, .855, -.5], [-5.5, .855, 7.6], [4.2, .855, -2.3], [4.12, .855, 5.6], [4.3, .855, 5.55], [4.1, .855, 9], [-3.6, .855, -11], [2.2, .855, 14.5], [-5.3, .7, 6.1], [4.2, .65, -1.4]].entries()) { const b = new THREE.Mesh(bottleGeo, glass[i % 3]); b.position.set(x, y, z); b.castShadow = true; scene.add(b); const hit = new THREE.Mesh(new THREE.BoxGeometry(.2, .36, .2), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = .14; hit.userData.bottle = b; b.add(hit); solids.push(hit); bottles.push(b); }
-  return { solids, doors, bottles };
+  // everything that never moves is baked into one mesh per material, so a headset has far less to draw; the originals stay for hit testing
+  const moving = new Set([...Object.values(doors).flat().map(d => d[0]), ...bottles]), sets = new Map(), gone = []; scene.updateMatrixWorld(true);
+  const walk = o => { if (moving.has(o)) return; if (o.isMesh && o.material.visible !== false && !o.material.fog === false) { const key = o.material.uuid + o.castShadow + o.receiveShadow; if (!sets.has(key)) sets.set(key, []); sets.get(key).push(o); } o.children.forEach(walk); }; scene.children.forEach(walk);
+  for (const list of sets.values()) { if (list.length < 2) continue; const geo = mergeGeometries(list.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); g.clearGroups(); return g.applyMatrix4(o.matrixWorld); })), m = new THREE.Mesh(geo, list[0].material); m.castShadow = list[0].castShadow; m.receiveShadow = list[0].receiveShadow; scene.add(m); gone.push(...list); }
+  for (const o of gone) o.visible = false; // no baked mesh has moving parts under it
+  return { solids, doors, bottles, sun };
 }
