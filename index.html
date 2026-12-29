@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Julian Rojas portfolio</title>
-<meta name="claude:search" content="Portfolio site of Julian Rojas, creative technologist: VR and AR projects with the role on each and short silent clips, a web lab of six playable 360 and 3D scenes, skills mapped to projects, field work and contact links. Pink and tomato red, opening on a live scene of falling pizzas.">
-<meta name="description" content="Julian Rojas is a creative technologist, Unity developer and 3D artist in Sacramento who takes VR and AR products from idea to release.">
+<meta name="claude:search" content="Portfolio site of Julian Rojas, creative technologist: VR and AR projects with the role on each and short silent clips, a web lab of six playable 360 and 3D scenes, skills mapped to projects, field work and contact links. Pink and tomato red, opening on a wall of short clips from the projects.">
+<meta name="description" content="Julian Rojas is a creative technologist, Unity developer and 3D artist in Sacramento working on virtual reality and augmented reality projects.">
 <link rel="stylesheet" href="vendor/fonts.css">
 <style>
 :root{color-scheme:light;--pink:#ffb8d2;--ink:#1d1216;--red:#d7301a;--cream:#fff6ee}
@@ -18,13 +18,19 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-.hero{position:relative;background:var(--pink);min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.hero>*{position:relative}.hero #sky{position:absolute;inset:0}
-#sky a-scene{display:block;width:100%;height:100%}
+.hero{background:var(--pink);padding-bottom:max(2.4vw,16px)}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:16px max(5vw,16px);font-weight:600}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-.say{margin:clamp(200px,32vh,340px) max(5vw,16px) clamp(20px,4vw,48px);background:var(--cream);padding:clamp(20px,3vw,40px);border-radius:10px;width:fit-content;max-width:min(860px,calc(100vw - 32px))}
-.say p{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:34em;margin:16px 0 24px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(max(190px,25vh),auto));gap:10px;padding:0 max(2.4vw,16px)}
+.hero nav{padding-inline:max(2.4vw,16px)}.wall>a{position:relative;overflow:hidden;border-radius:6px;background:var(--ink)}.wall>a:first-of-type{grid-area:1/3/3/5}
+.wall>a span{white-space:nowrap;position:absolute;left:10px;bottom:10px;background:var(--cream);color:var(--ink);padding:3px 10px;border-radius:4px;font-size:15px;font-weight:600}
+.wall>a:hover span{background:var(--ink);color:#fff}
+.say{grid-area:2/1/4/3;background:var(--cream);padding:clamp(20px,3vw,40px);border-radius:6px;display:flex;flex-direction:column;justify-content:center}
+.say h1{font-size:clamp(44px,5.7vw,100px)}
+.say div{display:flex;flex-wrap:wrap}
+.pause{font:600 15px "Work Sans",sans-serif;min-height:44px;margin-left:auto;padding:0 16px;border:0;border-radius:99px;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.say p{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:36em;margin:16px 0 22px}
+.wall video{position:absolute;inset:0}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px;margin-top:40px}
@@ -43,49 +49,60 @@ article a{font-weight:600;display:inline-block;margin:10px 20px 0 0}
 dl{margin:36px 0 0}dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px 32px;padding:20px 0;border-top:2px solid var(--ink)}
 dt{font:400 26px/1.1 "Alfa Slab One",Rockwell,serif}dd{margin:0}
 .field{background:var(--red);color:#fff}
-.field .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:end}
-.field strong{font:400 clamp(72px,13vw,168px)/.9 "Alfa Slab One",Rockwell,serif;display:block}
+.field .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
 .field p+p{margin-top:14px}
+article a.yt{display:block;position:relative;height:100%;margin:0}.yt span{position:absolute;left:12px;bottom:12px;background:var(--cream);padding:8px 16px;border-radius:99px}.yt:hover span{background:var(--ink);color:#fff}
+iframe{display:block;width:100%;height:100%;border:0}
+footer{position:relative;overflow:hidden;min-height:440px}footer .card{position:relative;background:var(--cream);border-radius:6px;padding:clamp(20px,3vw,40px);width:fit-content;max-width:100%}.a-enter-vr,.a-enter-ar{display:none!important}#sky{position:absolute;inset:0;pointer-events:none}#sky a-scene{display:block;width:100%;height:100%}
 footer{background:var(--pink)}footer p{margin:14px 0 24px}
 .todo{background:#fff27a;color:var(--ink);padding:2px 8px;border-radius:4px;font-weight:600;font-size:15px;display:inline-block;margin-top:10px}
 .feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px;margin-top:40px;padding:40px;border-radius:6px;background:var(--ink);color:#fff6ec}.feature>*{min-width:0}
 .feature .intro,.book{grid-column:1/-1}.feature h3{font-size:clamp(28px,3.4vw,40px);margin:0 0 10px}.feature h4{font-family:inherit;font-size:22px;margin:0}.feature b{display:block;margin:4px 0 8px;color:#ffb6d2}.feature p{max-width:62ch;margin:0 0 10px}.feature .shot{aspect-ratio:16/9;background:#000}.feature .credit{font-size:15px;opacity:.8}.credits dl{margin:12px 0 0;font-size:15px}.credits dl div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 20px;padding:10px 0;border-top:1px solid rgba(255,246,236,.25)}.credits dt{font:600 15px/1.5 'Work Sans',sans-serif}.credits dd{margin:0;max-width:75ch;opacity:.85}.feature .shot+.credit{margin-top:10px}.feature p+.shot{margin:22px 0 10px}
 .strip{display:flex;gap:12px;margin:14px 0}.strip a{flex:var(--r) 1 0;min-width:0}.strip img{display:block;width:100%;aspect-ratio:var(--r);border-radius:4px}
-@media(max-width:820px){article,article.big{grid-column:span 3}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(34vw,auto)}.wall>a:first-of-type{grid-area:auto/1/span 2/3;order:-1}.say{grid-area:auto/1/auto/3}.wall>a span{font-size:13px;left:6px;bottom:6px;padding:2px 8px}article,article.big{grid-column:span 3}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.credits dl div{grid-template-columns:minmax(0,1fr)}.feature{grid-template-columns:minmax(0,1fr);padding:24px}.strip{flex-wrap:wrap}.strip a{flex:var(--r) 1 calc(var(--r)*150px)}article,article.big{grid-column:1/-1}article.wide{grid-template-columns:minmax(0,1fr)}.tiles,.field .in,dl div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles img{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div id="sky" aria-hidden="true"></div>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Web lab</a><a href="#skills">Skills</a><a href="#field">Field work</a><a href="#contact">Contact</a></nav>
-  <div class="say">
-    <h1>Julian Rojas</h1>
-    <p>Creative technologist, Unity developer and 3D artist. I take VR and AR products from idea to release: code, 3D, video capture, hardware and the install.</p>
-    <a class="btn" href="#work">See the work</a><a class="btn alt" href="#lab">Play in the web lab</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Web lab</a><a href="#skills">Skills</a><a href="#field">Field work</a><a href="#contact">Contact</a><button class="pause" type="button" aria-pressed="false">Pause videos</button></nav>
+  <div class="wall">
+    <div class="say">
+      <h1>Julian Rojas</h1>
+      <p>Julian Rojas is a creative technologist, Unity developer and 3D artist who has worked mostly in virtual and augmented reality. Julian often handles several parts of the same project, including programming, 3D modeling, filming actors with depth cameras, and helping to build and install the hardware.</p>
+      <div><a class="btn" href="#work">See the work</a><a class="btn alt" href="#lab">Play in the web lab</a></div>
+    </div>
+    <a href="#witch"><video src="clips/hero-witch.mp4" poster="img/hero-witch.jpg" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video><span>Witch Side Are You On?</span></a>
+    <a href="#maddog"><video src="clips/hero-maddog.mp4" poster="img/hero-maddog.jpg" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video><span>Mad Dog 2021</span></a>
+    <a href="#actual"><video src="clips/hero-carried.mp4" poster="img/hero-carried.jpg" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video><span>What They Carried</span></a>
+    <a href="#deadeye"><video src="clips/hero-deadeye.mp4" poster="img/hero-deadeye.jpg" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video><span>DEADEYE VR</span></a>
+    <a href="#eye"><video src="clips/eye.mp4" poster="img/eye.jpg" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video><span>Eye disease simulator</span></a>
   </div>
 </header>
 <main>
 <section class="band" id="work"><div class="in">
   <h2>Selected work</h2>
-  <div class="feature">
-    <div class="intro"><h3>Witch Side Are You On?</h3><p>My largest project, still in development: a young witch searches for her neighbor’s missing cat in a small village in the Alps. It started as a spare-time joke with a nod to Disco Elysium. I first made it leading a team, and now I’m remaking it on my own.</p><p>The announcement post on X has had more than 950,000 views, and more than 5,000 people follow the game there.</p></div>
+  <div class="feature" id="witch">
+    <div class="intro"><h3>Witch Side Are You On?</h3><p>This is Julian’s largest project, and it is still in development. The game follows a young witch who is searching for her neighbor’s missing cat in a small village in the Alps. It began as a humorous spare-time project inspired by <em>Disco Elysium</em>, a detective role-playing game built mainly around conversation.</p><p>The announcement post on X has been viewed more than 950,000 times, and more than 5,000 people follow the game there. Julian made the first version with a volunteer team and is now remaking the game alone.</p></div>
     <section><div class="shot"><video src="clips/witch-team.mp4" poster="img/witch-team.jpg" aria-label="Silent clip: a red-haired witch in a blue hat turns her head to follow a pink crystal, beside a cat in a red coat" controls muted loop playsinline preload="none"></video></div>
-      <h4>With a team of 50</h4><b>Project director, lead developer, animator and environment artist</b>
-      <p>I directed 50 volunteers and raised more than $20,000 from two backers, including an established game producer, plus community donations on Ko-fi. In the clip above, I rigged and animated the witch, set up her head to follow a target, and built the scene and the other characters. The look built on Disco Elysium’s style.</p>
-      <div class="shot"><video src="clips/witch-dialogue.mp4" poster="img/witch-dialogue.jpg" aria-label="Silent clip: two witches talk outside a wrecked house, with dialogue choices on a paper scroll" controls muted loop playsinline preload="none"></video></div><p class="credit">A dialogue scene from the team version.</p></section>
+      <h4>The first version, with a team</h4><b>Project director, lead developer, animator and environment artist</b>
+      <p>Julian directed 50 volunteers and was also the lead developer. The volunteers got in touch through Twitter and Reddit, and the group began informally on a Discord server, with Julian bringing everyone’s artwork together in Unity. As the project grew, it was organized into teams with their own leads and regular meetings, while Julian oversaw the project as a whole. The team planned in Miro, Obsidian and LoreKeeper, shared artwork through Google Drive, and kept track of changes to the game with GitHub.</p>
+      <p>Julian raised more than $20,000 for the project from two backers, one of them an established game producer, along with community donations through Ko-fi. The visual style of this version built on that of <em>Disco Elysium</em>.</p>
+      <p>In the clip above, the witch turns her head to follow a moving crystal. Julian built the digital skeleton that lets the character move, animated her, and set up the head tracking, and also built the scene and the other characters in it.</p>
+      <div class="shot"><video src="clips/witch-dialogue.mp4" poster="img/witch-dialogue.jpg" aria-label="Silent clip: two witches talk outside a wrecked house, with dialogue choices on a paper scroll" controls muted loop playsinline preload="none"></video></div><p class="credit">A conversation from the team version, in which the player chooses what the witch says next.</p></section>
     <section><div class="shot"><video src="clips/witch-world.mp4" poster="img/witch-world.jpg" aria-label="Silent clip: the witch runs along a curving hillside path past flowers and a lantern" controls muted loop playsinline preload="none"></video></div>
-      <h4>Rebuilt on my own</h4><b>Solo developer</b>
-      <p>I’m remaking the game on my own in Unity 6, with a new look: the world bends away over the horizon, and cozy low-poly graphics and a retro CRT effect nod to handheld life sims. I set up the dialogue with Ink and the Pixel Crushers Dialogue System. There’s also tree chopping, cauldron recipes, furniture placing, swimming and broom flight.</p>
-      <p>The village is based on Bonneval-sur-Arc in the French Alps. I brought in real GIS terrain data, edited the heightmap in Blender, and sculpted it into an exaggerated version of the place.</p>
-      <p>I modeled the new witch from scratch, rigged and weight-painted her, and animated her face with a sprite sheet. Blendshapes let her wear other custom clothes.</p>
-      <div class="shot"><video src="clips/witch-solo.mp4" poster="img/witch-solo.jpg" aria-label="Silent clip: the witch talks to a cat, chops a tree, places a chair, swims, then flies a broom over a village" controls muted loop playsinline preload="none"></video></div><p class="credit">Dialogue, chopping, furniture, swimming and flight.</p></section>
+      <h4>The current solo version</h4><b>Solo developer</b>
+      <p>Julian is rebuilding the game alone in Unity 6 with a new visual style. The landscape curves away toward the horizon, the 3D models are deliberately simple, and a screen effect imitates an old television. The result resembles the cozy life simulation games made for handheld consoles. Players can talk to villagers, chop down trees, cook recipes in a cauldron, place furniture, swim, and fly on a broom.</p>
+      <p>The village is based on Bonneval-sur-Arc, a real village in the French Alps. Julian imported real elevation data for the area, edited it in Blender, and sculpted it into an exaggerated version of the landscape.</p>
+      <p>Julian also modeled a new version of the witch from scratch and prepared her for animation. Her face is animated with a set of drawn expressions, and her body can change shape to fit different outfits.</p>
+      <p>The game combines several systems made by other developers. The conversations, for example, are written in Ink, a scripting language for interactive stories, and run through the Pixel Crushers Dialogue System, a Unity add-on. Getting separate systems like these to work together in one game was part of Julian’s work for years, long before AI tools were available. AI tools have helped with some of the work on this version, as described in the credits below.</p>
+      <div class="shot"><video src="clips/witch-solo.mp4" poster="img/witch-solo.jpg" aria-label="Silent clip: the witch talks to a cat, chops a tree, places a chair, swims, then flies a broom over a village" controls muted loop playsinline preload="none"></video></div><p class="credit">Talking to a cat, chopping down a tree, placing a chair, swimming, and flying over the village.</p></section>
     <div class="book"><h4>From the team’s art book</h4><div class="strip"><a href="img/art-cover.jpg" style="--r:0.706"><img src="img/art-cover.jpg" alt="Cover of The Art of Witch Side Are You On?, a red-haired woman smelling flowers" loading="lazy"></a><a href="img/art-harriet.jpg" style="--r:0.522"><img src="img/art-harriet.jpg" alt="Final costume drawing for Harriet, the witch" loading="lazy"></a><a href="img/art-houses.jpg" style="--r:1.215"><img src="img/art-houses.jpg" alt="Drawings of timber-framed village houses" loading="lazy"></a><a href="img/art-cassandra.jpg" style="--r:1.567"><img src="img/art-cassandra.jpg" alt="Costume sketches for Cassandra, the wage witch" loading="lazy"></a><a href="img/art-props.jpg" style="--r:0.984"><img src="img/art-props.jpg" alt="Textured 3D furniture and props" loading="lazy"></a></div></div>
     <div class="book credits"><h4>Credits</h4><dl>
-      <div><dt>Team version</dt><dd>2D art and the original, unrigged character model by other artists. Art book by the Witch Side Are You On? team, with props by WalkingDisclaimer, Moya, CamelSpyder and TrashCat.</dd></div>
-      <div><dt>Solo version</dt><dd>Clock and icon bar by the original team. The witch’s clothes and hair are heavily reworked from another artist’s model. The CRT effect is adapted from an existing asset, and some other assets are bought.</dd></div>
-      <div><dt>AI in the solo version</dt><dd>I started the world-bending shader by hand, from a popular tutorial. I then directed Claude, an AI model, to combine it with the retro shaders and make everything draw correctly on the curved world. Claude also rearranged parts of the town layout I had started, which I then adjusted by hand, and helped with other code, tools and placeholder art.</dd></div>
+      <div><dt>Team version</dt><dd>Other artists on the team made the 2D art and the original character model, which Julian then rigged for animation. Teammates also did much of the audio, pathfinding and set decoration. The art book is by the Witch Side Are You On? team, with props by WalkingDisclaimer, Moya, CamelSpyder and TrashCat.</dd></div>
+      <div><dt>Solo version</dt><dd>The original team made the clock and icon bar shown on screen. The witch’s clothes and hair come from another artist’s model and have been heavily reworked by Julian. The old television effect is adapted from an existing asset, and some other assets were purchased.</dd></div>
+      <div><dt>AI in the solo version</dt><dd>The team version did not use AI. In the solo version, Julian began writing the shader that curves the world by hand, following a popular tutorial. Under Julian’s direction, Claude, an AI model, then combined it with the shaders that create the retro look and corrected objects that were not drawing properly on the curved ground. Julian also began the town layout. Claude rearranged parts of it, and Julian then adjusted it by hand. Claude has also helped with other code and tools, and made some placeholder art.</dd></div>
     </dl></div>
   </div>
   <div class="work" id="cards"></div>
@@ -93,54 +110,61 @@ footer{background:var(--pink)}footer p{margin:14px 0 24px}
 
 <section class="band lab" id="lab"><div class="in">
   <h2>Web lab</h2>
-  <p>Six small scenes that run in the browser, first made between 2016 and 2020 and rebuilt on A-Frame 1.8. Drag to look around, or open one in a headset.</p>
+  <p>These six small 3D scenes and 360 videos run in a web browser. Julian first made them between 2016 and 2020, and they have since been updated to work in current browsers. Drag to look around, or open one in a VR headset.</p>
   <div class="tiles" id="tiles"></div>
 </div></section>
 
 <section class="band" id="skills"><div class="in">
-  <h2>What I cover on a small team</h2>
+  <h2>Skills and experience</h2>
   <dl>
-    <div><dt>Software</dt><dd>Unity and C#, Unreal Engine, A-Frame, three.js and multiplayer networking. For Python, JavaScript and other languages, I direct AI agents and check their work. Includes a multiplayer training simulation for C2 Technologies with thousands of networked physics objects.</dd></div>
-    <div><dt>3D and animation</dt><dd>Blender, ZBrush, Substance Painter, Marvelous Designer, 3ds Max, rigging and photogrammetry. All 3D assets for DEADEYE, and character rigging for Samurai Slaughter House.</dd></div>
-    <div><dt>Machine learning and AI</dt><dd>More than 10 years of using machine learning in production work: photogrammetry, volumetric video, rigging and animation. At McClatchy I experimented with Unity ML-Agents. Now I also work with AI agents and MCP tools.</dd></div>
-    <div><dt>Video capture</dt><dd>Volumetric video with Depthkit, Kinect v2 and Azure Kinect, plus lidar scanning, Gaussian splats, NeRFs, 360 3D video and After Effects. Mad Dog 2021, DEADEYE, and a GoPro camera rig I designed at VRTube.</dd></div>
-    <div><dt>Hardware</dt><dd>SolidWorks, CNC machining, 3D printing, Arduino and motion platforms. Helped design a motion simulator chassis at VRSimulationRigs, connected it to Unity, and installed and repaired rigs on site.</dd></div>
-    <div><dt>Leading</dt><dd>Project lead on the eye disease simulator and the C2 training simulation. Directed the 50-volunteer team behind Witch Side Are You On? Ran a development division at Canis Entertainment, including hiring.</dd></div>
+    <div><dt>Software</dt><dd>Julian works mainly in Unity with C#, and has also used Unreal Engine, A-Frame and three.js. Work at C2 Technologies included a multiplayer VR training simulation that kept thousands of moving physical objects in sync between users. For Python, JavaScript and other languages, Julian directs AI agents and checks their work.</dd></div>
+    <div><dt>3D and animation</dt><dd>Julian models, rigs and animates in Blender, and has also used ZBrush, Substance Painter, Marvelous Designer and 3ds Max. Another technique Julian uses is photogrammetry, which turns photographs of a real object or place into a 3D model. Julian made all of the 3D assets for DEADEYE VR and rigged characters for Samurai Slaughter House.</dd></div>
+    <div><dt>Video capture</dt><dd>Julian has worked extensively with volumetric video, which records people with a depth camera so that they appear in three dimensions in a headset. Mad Dog 2021 and DEADEYE VR both use it, and Julian’s main tools for it are Depthkit and Microsoft’s Kinect cameras. At VRTube, Julian devised an early method of capturing 360° 3D video. Other experience includes lidar scanning, Gaussian splats and NeRFs, which are other ways of capturing real places in 3D, as well as After Effects.</dd></div>
+    <div><dt>Hardware</dt><dd>Julian has used SolidWorks, CNC machines, 3D printers and Arduino. At VRSimulationRigs, which makes motion simulators, Julian helped design the chassis, connected the simulator to Unity, and installed and repaired the machines on site.</dd></div>
+    <div><dt>Machine learning and AI</dt><dd>Julian has used machine learning in production for more than 10 years, mainly as part of photogrammetry, volumetric video, rigging and animation. Work at McClatchy included some experiments with Unity ML-Agents. More recently, Julian has started working with AI agents and with MCP tools, which connect those agents to programs such as Unity.</dd></div>
+    <div><dt>Leading</dt><dd>Julian was project lead on the eye disease simulator and on the C2 Technologies training simulation, and directed the 50 volunteers who worked on the first version of Witch Side Are You On?</dd></div>
   </dl>
 </div></section>
 
 <section class="band field" id="field"><div class="in">
-  <div><strong>Zero</strong><h2>safety incidents across hundreds of meter installs</h2></div>
-  <div><p>My latest job was in the field, installing advanced electric meters and batteries for homes and businesses as a contractor for SMUD, Sacramento’s public utility.</p><p>I worked around live 240V and 480V equipment, on my own about 90% of the time, handling routes, records and customers. If your product has to work outside the office, I have done that part too.</p></div>
+  <div><h2>Field work installing electric meters</h2></div>
+  <div><p>Julian’s most recent job was installing advanced electric meters and batteries at homes and businesses, as a contractor for SMUD, Sacramento’s public utility. This included hundreds of meter installs with no safety incidents.</p><p>The work involved live equipment at 240 and 480 volts. Julian worked alone about 90% of the time, and was responsible for planning routes, keeping records and dealing with customers.</p></div>
 </div></section>
 </main>
-<footer class="band" id="contact"><div class="in">
-  <h2>Hiring for a small team?</h2>
-  <p>I’m in Sacramento, California, and open to remote work. Write to me at jrojas989@gmail.com</p>
-  <a class="btn" href="mailto:jrojas989@gmail.com">Email me</a><a class="btn alt" href="https://linkedin.com/in/vrpizza">LinkedIn</a>
+<footer class="band" id="contact"><div id="sky" aria-hidden="true"></div><div class="in">
+  <div class="card"><h2>Get in touch</h2>
+  <p>Julian lives in Sacramento, California, and is open to remote work. To discuss a job or ask about anything on this page, write to jrojas989@gmail.com.</p>
+  <a class="btn" href="mailto:jrojas989@gmail.com">Email Julian</a><a class="btn alt" href="https://linkedin.com/in/vrpizza">LinkedIn</a></div>
 </div></footer>
 
 <script>
 {
 // Edit projects here. `todo` shows a yellow note; delete it once the fact is settled.
 const work=[
- {wide:1,clip:'maddog',img:'maddog',alt:'A bearded sheriff in a red poncho outside a cartoon western sheriff’s office',t:'Mad Dog 2021',r:'Solo developer',d:'A free VR western where you draw against filmed actors. It has had 11,160 users, and is rated 4.4 stars from 42 ratings.',how:'Half a second of lag between your shot and the actor’s fall ruined the duel, and it all had to run on the first Quest. I compressed the volumetric video hard, played it through AVPro, and kept several Depthkit players loaded so the next clip could start at once. When an enemy fell, I swapped the video for a matching low-poly mesh I made in Blender from its last frame, so no more than two clips ever played together.',l:['https://www.meta.com/experiences/mad-dog-2021/4280512035321327/','See it on the Meta store']},
- {wide:1,clip:'deadeye',img:'deadeye',alt:'First-person view of a stylised town, holding one blue and one red pistol',t:'DEADEYE VR',r:'Solo developer',d:'A sports vision training game for standalone VR, made for a client, Skeyefall Sports. I did all the programming, 3D assets and volumetric video. An unfinished prototype was publicly available on Oculus App Lab.'},
- {img:'actual',alt:'A volumetric video portrait of an older man, with visible scan lines',t:'Actual Reality',r:'Development lead',d:'McClatchy’s AR storytelling app, which won a 2019 Online Journalism Award. I assembled What They Carried in Unity.',l:['https://www.youtube.com/watch?v=qli-4asruto','Watch the app introduction','https://awards.journalists.org/entries/actual-reality/','Read the award entry']},
- {img:'eye',alt:'A dark view where only a small blurred patch of a menu is visible',t:'Eye disease simulator',r:'Development lead',d:'Mixed reality that shows what an eye disorder looks like from the inside. It follows the wearer’s gaze with Meta’s eye tracking. Built for VisionAid alongside opticians.'},
- {img:'samurai',alt:'A black and white ink-style scene with a gloved hand reaching toward a speech bubble',t:'Samurai Slaughter House',r:'Character rigging and Quest optimization',d:'An ink-drawn VR action game by Tab Games. I rigged characters and tuned the game to run on Meta Quest. Out in early access.',l:['https://www.youtube.com/watch?v=_t6_9bTF9RA','Watch the Tab Games trailer','https://store.steampowered.com/app/1447400','Steam page']},
- {wide:1,img:'tutorial',alt:'Four frames: the finished dark subway scene, Julian on camera, and the station in the Unity editor before and after retro effects',t:'Retro survival horror in Unity',r:'Writer and presenter',d:'An 80-minute tutorial I recorded in 2024. It goes from an empty project to a playable PlayStation-style scene, including fixing what breaks. Built with free assets: PSX Shader Kit by Valerie Moza, Multi-State Character Controller by Imitation Studios, Metro by Elbolillo and a character by vinrax.'}];
-document.getElementById('cards').innerHTML=work.map(w=>`<article class="${w.big?'big':w.wide?'wide':''}">${w.img?`<div class="shot">${w.clip?`<video src="clips/${w.clip}.mp4" poster="img/${w.img}.jpg" aria-label="Silent clip: ${w.alt}" controls muted loop playsinline preload="none"></video>`:`<img src="img/${w.img}.jpg" alt="${w.alt}" loading="lazy">`}</div>`:''}<div><h3>${w.t}</h3><b>${w.r}</b><p>${w.d}</p>${w.how?`<p style="margin-top:12px"><strong>How I made it run.</strong> ${w.how}</p>`:''}${w.l?`<p class="links">${w.l.map((u,i)=>i%2?'':`<a href="${u}">${w.l[i+1]}</a>`).join('')}</p>`:''}${w.todo?`<span class="todo">${w.todo}</span>`:''}</div></article>`).join('');
+ {wide:1,clip:'maddog',img:'maddog',alt:'A bearded sheriff in a red poncho outside a cartoon western sheriff’s office',t:'Mad Dog 2021',r:'Solo developer',d:'A free VR shooter set in a cartoon version of the Old West, in which the player faces filmed actors in quick-draw duels. The actors were recorded with a depth camera, a technique called volumetric video, so they appear in the game as three-dimensional people. The game has had 11,160 users on the Meta store, where it is rated 4.4 stars from 42 ratings.',how:'The main technical challenge was timing. When the player shoots an opponent, the game has to switch immediately to a clip of that actor being hit, and even a half-second delay spoiled the duel. The game also had to run on the first Meta Quest, a headset with limited processing power. Julian compressed the video heavily, used a faster video player called AVPro, and loaded several copies of the Depthkit video software in advance so that the next clip was always ready. After an opponent fell, the video was replaced with a simple 3D model that Julian had made in Blender from its final frame. This meant that no more than two videos ever played at once.',l:['https://www.meta.com/experiences/mad-dog-2021/4280512035321327/','See it on the Meta store']},
+ {wide:1,clip:'deadeye',img:'deadeye',alt:'First-person view of a stylised town, holding one blue and one red pistol',t:'DEADEYE VR',r:'Solo developer',d:'A VR game for training sports vision, which is how well and how quickly athletes see and react. Julian made it for a client, Skeyefall Sports, to run on headsets that work without a computer, and did all of the programming, 3D assets and volumetric video. The project was not finished, but a prototype was publicly available through Oculus App Lab, which let developers release headset apps without the full review required by the main store.'},
+ {yt:'qli-4asruto',img:'actual',alt:'A volumetric video portrait of an older man, with visible scan lines',t:'Actual Reality',r:'Development lead',d:'An app from the newspaper company McClatchy that told news stories in augmented reality, placing 3D scenes in the room around the viewer. It won an Online Journalism Award in 2019. Julian assembled one of its stories, What They Carried, in Unity.',l:['https://awards.journalists.org/entries/actual-reality/','Read the award entry']},
+ {clip:'eye',img:'eye',alt:'A dark view where only a small blurred patch of a menu is visible',t:'Eye disease simulator',r:'Development lead',d:'A mixed reality experience that shows what it is like to have an eye disorder. The wearer sees their real surroundings through a headset, with the effects of the disorder added to their view. The headset tracks their eyes so that the effects follow their gaze. It was built for VisionAid alongside opticians.'},
+ {yt:'_t6_9bTF9RA',img:'samurai',alt:'A black and white ink-style scene with a gloved hand reaching toward a speech bubble',t:'Samurai Slaughter House',r:'Character rigging and Quest optimization',d:'A VR action game by Tab Games, drawn to look like black and white ink. Julian rigged characters, which prepares them for animation, and improved the game’s performance so it could run on Meta Quest headsets. It is available in early access.',l:['https://store.steampowered.com/app/1447400','Steam page']},
+ {wide:1,clip:'tutorial',img:'tutorial',alt:'Four frames: the finished dark subway scene, Julian on camera, and the station in the Unity editor before and after retro effects',t:'Retro survival horror in Unity',r:'Writer and presenter',d:'An 80-minute video tutorial that Julian recorded in 2024. It starts from an empty Unity project and ends with a small playable scene in the style of an early PlayStation horror game, and it shows how to fix problems that come up along the way. It uses free assets made by others: PSX Shader Kit by Valerie Moza, Multi-State Character Controller by Imitation Studios, Metro by Elbolillo, and a character by vinrax.'}];
+document.getElementById('cards').innerHTML=work.map(w=>`<article id="${w.img}" class="${w.big?'big':w.wide?'wide':''}">${w.img?`<div class="shot">${w.clip?`<video src="clips/${w.clip}.mp4" poster="img/${w.img}.jpg" aria-label="Silent clip: ${w.alt}" controls muted loop playsinline preload="none"></video>`:`<a class="yt" href="https://www.youtube.com/watch?v=${w.yt}" target="_blank" rel="noopener" data-yt="${w.yt}" data-t="${w.t}"><img src="img/${w.img}.jpg" alt="${w.alt}" loading="lazy"><span>▶ Play trailer</span></a>`}</div>`:''}<div><h3>${w.t}</h3><b>${w.r}</b><p>${w.d}</p>${w.how?`<p style="margin-top:12px">${w.how}</p>`:''}${w.l?`<p class="links">${w.l.map((u,i)=>i%2?'':`<a href="${u}">${w.l[i+1]}</a>`).join('')}</p>`:''}${w.todo?`<span class="todo">${w.todo}</span>`:''}</div></article>`).join('');
 const lab=[['teaparty','Tea party','360 render'],['dinner','Dinner table','Actor in a 3D room, 360 video'],['pizza','Pizza temple','Live 3D scene'],['apartment','Apartment','360 walkthrough'],['boombox','Boombox','Actor in a 3D set, 360 video'],['water','Water','Glass and refraction study']];
 document.getElementById('tiles').innerHTML=lab.map(([s,t,d])=>`<a href="lab/${s}.html"><div class="shot"><img src="img/lab-${s}.jpg" alt="" loading="lazy"></div><strong>${t}</strong><span>${d}</span></a>`).join('');
 }
 </script>
-<script src="vendor/aframe-1.8.0.min.js"></script>
-<script src="lab/pies.js"></script>
 <script>
 {
-// Hero: pizzas falling on pink, after the original "pizza shower".
-document.getElementById('sky').innerHTML=`<a-scene embedded background="color:#ffb8d2" vr-mode-ui="enabled:false" keyboard-shortcuts="enterVR:false" loading-screen="enabled:false"><a-entity camera position="0 0 0" look-controls="enabled:false" wasd-controls="enabled:false"></a-entity><a-entity light="type:ambient;intensity:2.2"></a-entity><a-entity light="type:directional;intensity:1.8" position="2 5 4"></a-entity><a-entity pies="src:lab/media/pizza.gltf;count:34"></a-entity></a-scene>`;
+// Trailers play in the page. Where frames aren't allowed (the private draft), the link opens YouTube instead.
+document.getElementById('cards').addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||/claude/.test(location.hostname)||e.ctrlKey||e.metaKey)return;e.preventDefault();a.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" title="${a.dataset.t} trailer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`});
+// Opening videos: one button pauses them all, and they start paused for people who ask for less motion.
+const vids=[...document.querySelectorAll('.wall video')],btn=document.querySelector('.pause');
+const set=off=>{vids.forEach(v=>off?v.pause():v.play().catch(()=>{}));btn.textContent=off?'Play videos':'Pause videos'};
+let off=matchMedia('(prefers-reduced-motion:reduce)').matches;if(off){vids.forEach(v=>v.removeAttribute('autoplay'));set(true)}
+btn.removeAttribute('aria-pressed');btn.onclick=()=>set(off=!off);
+// Contact: pizzas falling on pink, after the original "pizza shower". Loads only when the reader gets close.
+const add=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.append(x)});
+if(!off)new IntersectionObserver(async(es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();await add('vendor/aframe-1.8.0.min.js');await add('lab/pies.js');
+document.getElementById('sky').innerHTML=`<a-scene embedded background="color:#ffb8d2" xr-mode-ui="enabled:false" keyboard-shortcuts="enterVR:false" loading-screen="enabled:false"><a-entity camera position="0 0 0" look-controls="enabled:false" wasd-controls="enabled:false"></a-entity><a-entity light="type:ambient;intensity:2.2"></a-entity><a-entity light="type:directional;intensity:1.8" position="2 5 4"></a-entity><a-entity pies="src:lab/media/pizza.gltf;count:24"></a-entity></a-scene>`},{rootMargin:'600px'}).observe(document.getElementById('contact'));
 }
 </script>
 </body>

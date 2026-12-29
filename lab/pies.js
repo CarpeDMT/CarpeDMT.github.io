@@ -13,13 +13,13 @@ AFRAME.registerComponent('pies', {
       for (let i = 0; i < this.data.count; i++) {
         const p = new T.Group(), z = r(-14, -6); p.add(m.clone());
         p.position.set(r(-1.35, 1.35) * -z, r(-5, 7), z); p.rotation.set(r(.5, 1.5), r(0, 6), 0);
-        p.userData = { v: still ? 0 : r(.35, .9), s: still ? 0 : r(.15, .5) };
+        p.userData = { v: still ? 0 : r(.35, .9), s: still ? 0 : r(.15, .5), x: p.rotation.x, t: r(0, 6) };
         this.el.object3D.add(p); this.items.push(p);
       }
     });
   },
   tick(t, dt) {
     const d = Math.min(dt, 50) / 1000;
-    for (const p of this.items) { const u = p.userData; p.position.y -= u.v * d; p.rotation.x += u.s * d; p.rotation.y += u.s * .6 * d; if (p.position.y < -8) p.position.y = 8; }
+    for (const p of this.items) { const u = p.userData; p.position.y -= u.v * d; u.t += u.s * d; p.rotation.x = u.x + Math.sin(u.t) * .35; p.rotation.y += u.s * d; if (p.position.y < -8) p.position.y = 8; }
   }
 });
