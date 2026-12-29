@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
 import { Performer } from './performer.js';
 import { town } from './town.js';
+import { hinges } from './doors.js';
+import { title3d, TITLE_END, WALKS_ON } from './title.js';
 import { revolver } from './gun.js';
 import { CAST } from './cast.js';
 import { BEATS, PARTS, SPOTS, LINES } from './story.js';
@@ -38,7 +40,7 @@ const place = p => { if (!ac) return; const n = ac.createPanner(); Object.assign
 const sfx = { bang() { noise(.5, 2600, .6, 9); noise(.9, 420, .7, 6); }, boom(at) { noise(1.3, 900, 1.6, 6, at); noise(1.4, 200, 1.6, 4, at); }, dry() { noise(.04, 5000, .35, 8); }, shell() { noise(.05, 3400, .4, 9); tone(1900, 1300, .07, .08); }, cock() { noise(.03, 4200, .2, 9); }, creak(at) { for (let i = 0; i < 9; i++) setTimeout(() => tone(150 + i * 26 + Math.random() * 60, 120 + i * 34, .09, .5, at, 'sawtooth'), i * 62); noise(.2, 700, .9, 7, at); }, glass(at) { for (let i = 0; i < 6; i++) setTimeout(() => tone(2400 + Math.random() * 3200, 1800, .12, .3, at, 'sine'), i * 22); noise(.18, 8000, .5, 6, at); }, coin() { tone(990, 990, .08, .18, null, 'square'); setTimeout(() => tone(1320, 1320, .35, .18, null, 'square'), 80); } };
 // "When Johnny Comes Marching Home" (1863), arranged for the game: up front for the credits, low under the speeches, gone once guns are out
 let tune, tuneOff = false; const loadTune = () => fetch(MEDIA + 'johnny.mp3').then(x => x.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .05; s.loopEnd = 38.621; tune = ac.createGain(); tune.gain.value = 0; s.connect(tune).connect(ac.destination); s.start(); }).catch(() => {});
-const TALK = { mhello: .13, dcheat: .1, dcalm: .1, dclean: .1 }, playTune = () => { if (tune) tune.gain.setTargetAtTime(tuneOff ? 0 : state === 'title' || state === 'end' ? .5 : state === 'play' && TALK[now.beat] || 0, ac.currentTime, .35); };
+const TALK = { intro: .55, mhello: .13, dcheat: .1, dcalm: .1, dclean: .1 }, playTune = () => { if (tune) tune.gain.setTargetAtTime(tuneOff ? 0 : state === 'title' || state === 'end' ? .5 : state === 'play' && TALK[now.beat] || 0, ac.currentTime, .35); };
 const voice = {}; const loadVoices = () => { for (const k of ['overhere', 'gothim', 'nevermind', 'gonow', 'aintlookin', 'igothim']) fetch(MEDIA + k + '.mp3').then(x => x.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => voice[k] = b).catch(() => {}); };
 const chest = p => { const b = p && box(p), v = new THREE.Vector3(...(b ? [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2 + .2, (b[2] + b[5]) / 2] : [0, 1.3, -3])); return (p ? p.home : scene).localToWorld(v); };
 function speak(k, p) { const at = chest(p); if (k === 'creak') return sfx.creak(place(at)); if (voice[k]) { const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 1.8; s.buffer = voice[k]; s.connect(g).connect(place(at)); s.start(); } shout = [now.t, voice[k]?.duration || 2, LINES[k]]; }
@@ -77,10 +79,15 @@ function go(b, from = 0) {
   b = name(b); if (b === 'end') return end(); const d = BEATS[b], part = partOf(d.clip); now.beat = b; now.t = from; now.d = d; now.swapped = false; now.paused = false; later = (d.say || []).filter(s => s[0] >= from).slice(); shout = null; state = 'play';
   if (part !== now.part || !needs(part).every(k => cast[k])) { now.part = part; stock(part); }
   if (!d.down && !d.gone && !d.sign && d.who !== back?.who || d.back) back = { who: d.who, beat: d.back?.[0] || b, from: d.back?.[1] || 0, cheat: back?.who === d.who ? back.cheat : run.cheat };
-  sign(d.sign || ''); now.signed = d.sign ? 2.6 : 0; clip(d.clip, from); if (d.door) swing[d.door] = 1;
+  sign(d.sign || ''); now.signed = d.sign ? 2.6 : 0; clip(d.clip, from); if (d.door) hinge.open(d.door);
 }
-const swing = {}, swung = {};
-function start() { run = { first: Math.random() < .5 ? 'c1' : 'c2', fourth: Math.random() < .5 ? 'l1' : 'l2', cheat: false }; run.second = run.first === 'c1' ? 'b1' : 'b2'; const q = new URLSearchParams(location.search).get('at'); quarters = 1; ammo = 6; fall = 0; back = null; for (const k of [...bodies]) drop(k); bodies = []; for (const k in swing) swing[k] = 0; if (q?.startsWith('c')) { run.first = q; run.second = q === 'c1' ? 'b1' : 'b2'; } if (q?.startsWith('l')) run.fourth = q; if (q?.startsWith('b') && q !== 'bad') run.second = q; go(BEATS[q] || q === 'bad' ? q : 'mhello'); }
+const hinge = hinges(doors, (k, at) => { if (k === 'bad' || k === 'sheriff') sfx.creak(place(at.clone().setY(1.2))); }, (at, w) => noise(.09, 900, Math.min(.5, w * .09), 7, place(at.clone().setY(1.2))));
+// the capsule: it stands where the actor stands, between the measured frames
+const body = new THREE.Vector3(), follow = () => { const p = cur(), c = CAST[now.clip]; if (!p?.visible || !c) return; const f = Math.max(0, p.frame / 5), a = c.box[Math.min(c.box.length - 1, f | 0)], b = c.box[Math.min(c.box.length - 1, (f | 0) + 1)] || a, k = f % 1; if (!a) return; const m = (i, j) => ((a[i] + a[j]) * (1 - k) + (b[i] + b[j]) * k) / 2; return p.home.localToWorld(body.set(m(0, 3), 0, m(2, 5))).setY(0); };
+// the opening: the title lands, the tune plays, and he walks on behind the letters
+const wide = innerWidth > innerHeight, letters = wide ? title3d(['MAD DOG 2021'], 7.4) : title3d(['MAD DOG', '2021'], 2.7); let titleT = -1; { const t = 1.5 * Math.PI / 180; letters.position.set(Math.sin(t) * 5.7, wide ? .97 : 1.05, -Math.cos(t) * 5.7); letters.rotation.y = -t; scene.add(letters); }
+function opening() { state = 'play'; now.beat = 'intro'; now.t = 0; now.d = { who: 'mad' }; now.clip = null; now.live = false; now.part = 0; waiting = null; later = []; shout = null; titleT = 0; sign(''); for (const k of needs(0)) fetchClip(k); }
+function start() { run = { first: Math.random() < .5 ? 'c1' : 'c2', fourth: Math.random() < .5 ? 'l1' : 'l2', cheat: false }; run.second = run.first === 'c1' ? 'b1' : 'b2'; const q = new URLSearchParams(location.search).get('at'); quarters = 1; ammo = 6; fall = 0; back = null; for (const k of [...bodies]) drop(k); bodies = []; hinge.shut(); titleT = -1; if (q?.startsWith('c')) { run.first = q; run.second = q === 'c1' ? 'b1' : 'b2'; } if (q?.startsWith('l')) run.fourth = q; if (q?.startsWith('b') && q !== 'bad') run.second = q; BEATS[q] || q === 'bad' ? go(q) : opening(); }
 function die() { state = 'dead'; now.dead = 0; sfx.boom(place(chest(cur()))); $('#veil').classList.add('on'); loading = false; sign('YOU’RE DEAD'); }
 function again() { state = 'play'; quarters++; sfx.coin(); fall = 0; $('#veil').classList.remove('on'); run.cheat = back.cheat; ammo = 6; const b = back; go(b.beat, b.from); if (b.beat === 'ddraw') now.t = 0; }
 function end() { state = 'end'; now.beat = 'end'; now.t = 0; line = ''; sign(''); sfx.coin(); if (vr()) { sign('MAD DOG', 'Written, performed and built by Julian Rojas'); now.outro = `${quarters === 1 ? 'One quarter' : quarters + ' quarters'}${run.cheat ? ', and you cheated.' : ', and you never cheated.'} Mad Dog McGee will return. Pull the trigger to play again.`; } $('#credits').hidden = false; $('#score').textContent = `You cleaned up the town with ${quarters === 1 ? 'one quarter' : quarters + ' quarters'}${run.cheat ? ', and you cheated' : ' and never cheated'}.`; if (document.pointerLockElement) document.exitPointerLock(); }
@@ -134,10 +141,12 @@ r.xr.setFoveation?.(1); r.xr.addEventListener('sessionstart', () => { if (!unloc
 r.xr.addEventListener('sessionend', () => { cam.position.set(0, EYE, 0); red.visible = false; size(); if (state === 'title' && window.ready) title(); });
 scene.add(new THREE.HemisphereLight('#fff', '#a66', .001));
 const size = () => { cam.aspect = hcam.aspect = innerWidth / innerHeight; r.setSize(innerWidth, innerHeight); gun.root.position.x = cam.aspect < 1 ? .09 : .21; }; addEventListener('resize', size); size();
-function title() { state = 'title'; now.beat = 'title'; now.clip = null; line = ''; for (const k of Object.keys(cast)) if (partOf(k) > 0) drop(k); bodies = []; yaw = pitch = 0; fall = 0; now.part = 0; stock(0); sign('MAD DOG 2021', tell('Click to start', 'Tap to start', 'Pull the trigger to start')); }
+function title() { state = 'title'; now.beat = 'title'; now.clip = null; line = ''; for (const k of Object.keys(cast)) if (partOf(k) > 0) drop(k); bodies = []; yaw = pitch = 0; fall = 0; now.part = 0; hinge.shut(); titleT = -1; stock(0); sign('', tell('Click to start', 'Tap to start', 'Pull the trigger to start')); }
 
 const clock = new THREE.Clock(), v3 = new THREE.Vector3();
 function step(dt) {
+  if (now.beat === 'intro' && (now.t += dt) >= WALKS_ON) go('mhello');
+  if (titleT >= 0 && titleT < TITLE_END + 1) { titleT += dt; if (!now.live) titleT = Math.min(titleT, WALKS_ON + .1); letters.set(titleT); } else letters.visible = false;
   if (state === 'play' || state === 'dead') {
     const p = cur(), D = now.d, v = p?.video;
     if (now.live && !waiting && v) {
@@ -162,7 +171,7 @@ function step(dt) {
 r.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), .1); step(dt); words(); playTune();
   if (now.d && cur()) { cur().home.updateMatrixWorld(); }
-  for (const [k, list] of Object.entries(doors)) { swung[k] = (swung[k] || 0) + ((swing[k] || 0) - (swung[k] || 0)) * (1 - Math.exp(-dt * 9)); for (const [q, s] of list) q.rotation.y = -s * swung[k] * 1.75; }
+  hinge.update(dt, follow(), now.live && (state === 'play' || state === 'dead'));
   const f = dt * 1.6; if (keys.ArrowLeft || keys.a) yaw += f; if (keys.ArrowRight || keys.d) yaw -= f; if (keys.ArrowUp) pitch = Math.min(1.2, pitch + f); if (keys.ArrowDown) pitch = Math.max(-1.2, pitch - f);
   if (free && !locked() && !finger && state === 'play') { const e = Math.max(0, Math.abs(aim.x) - .45) / .55; yaw -= Math.sign(aim.x) * e * e * dt * 3.2; const g = Math.max(0, Math.abs(aim.y) - .6) / .4; pitch = Math.max(-1, Math.min(1, pitch + Math.sign(aim.y) * g * g * dt * 1.2)); }
   zoom += (zoomTo - zoom) * (1 - Math.exp(-dt * 14)); shake *= Math.exp(-dt * 12);
@@ -175,5 +184,5 @@ r.setAnimationLoop(() => {
   if (!xr) { gun.root.rotation.set(.04 + (free ? aim.y * .25 : 0), .2 - (free ? aim.x * .3 : 0), 0); gun.root.position.y = -.17 - zoom * .03 + Math.sin(performance.now() / 900) * .002 - F * .3; gun.root.visible = state !== 'end' && state !== 'dead'; }
   r.clear(); r.render(scene, cam); if (!xr) { r.clearDepth(); r.render(hands, hcam); }
 });
-Object.assign(window, { cast, look: (y, p = 0) => { yaw = y; pitch = p; }, renderer: r, facts: () => ({ tune: tune?.gain.value, state, ammo, loading, quarters, run, waiting, free, bodies, chest: cur() && chest(cur()).toArray(), clip: now.clip, t: now.t, beat: now.beat, big, small, line }) });
-title(); sign('MAD DOG 2021', 'Loading…'); cast.mhello.ready.then(() => { window.ready = true; sign('MAD DOG 2021', tell('Click to start', 'Tap to start', 'Pull the trigger to start')); });
+Object.assign(window, { cast, look: (y, p = 0) => { yaw = y; pitch = p; }, renderer: r, hinge, letters, facts: () => ({ titleT, doors: hinge.leaves.map(l => l.key + ':' + (l.a * 57.3 | 0)).join(' '), tune: tune?.gain.value, state, ammo, loading, quarters, run, waiting, free, bodies, chest: cur() && chest(cur()).toArray(), clip: now.clip, t: now.t, beat: now.beat, big, small, line }) });
+title(); sign('MAD DOG 2021', 'Loading…'); cast.mhello.ready.then(() => { window.ready = true; sign('', tell('Click to start', 'Tap to start', 'Pull the trigger to start')); });
