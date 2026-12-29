@@ -3,24 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pizza temple</title>
-<meta name="claude:search" content="Pizza temple: a small interactive WebXR scene built with A-Frame. Drag to look around, or open it in a VR headset.">
+<title>Virtual Reality Pizza</title>
+<meta name="claude:search" content="Virtual Reality Pizza: a WebXR scene built with A-Frame, with giant pizzas, monks and ruins in a forest. Drag to look around, or open it in a VR headset.">
 <link rel="stylesheet" href="../vendor/fonts.css">
 <link rel="stylesheet" href="lab.css">
 <script src="../vendor/aframe-1.8.0.min.js"></script>
+<script src="../vendor/aframe-environment-1.5.0.min.js"></script>
+<script src="sign.js"></script>
 </head>
 <body>
 <div class="bar"><a href="../index.html#lab">Back to the lab</a></div>
-<div class="note"><h1>Pizza temple</h1><p>Monks and a turning pizza, from the old Virtual Reality Pizza home page. Drag to look around.</p></div>
-<script src="fit.js"></script>
-<a-scene background="color:#ffb8d2" fog="type:linear;color:#ffb8d2;near:10;far:34" loading-screen="enabled:false">
-<a-assets timeout="20000"><a-asset-item id="pie" src="media/pizza.gltf"></a-asset-item><a-asset-item id="monk" src="media/Monk_Praying.glb"></a-asset-item></a-assets>
-<a-entity light="type:ambient;intensity:2"></a-entity><a-entity light="type:directional;intensity:2" position="2 5 3"></a-entity>
+<div class="note"><h1>Virtual Reality Pizza</h1><p>My old home page, running again. Drag to look around, and use the arrow keys to walk.</p></div>
+<a-scene loading-screen="enabled:false" renderer="colorManagement:false">
+<a-assets timeout="30000"><a-asset-item id="big" src="media/BETTERPIZZAfinal.glb"></a-asset-item><a-asset-item id="pie" src="media/pizza.gltf"></a-asset-item><a-asset-item id="monk" src="media/Monk_Praying.glb"></a-asset-item><a-asset-item id="ruins" src="media/ruinsEdit.glb"></a-asset-item></a-assets>
 <a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
-<a-plane rotation="-90 0 0" width="80" height="80" color="#ff8ab5"></a-plane>
-<a-entity position="0 2.1 -4" rotation="65 0 0"><a-entity animation="property:rotation;to:0 -360 0;dur:9000;loop:true;easing:linear"><a-entity gltf-model="#pie" fit="size:2.4"></a-entity></a-entity></a-entity>
-<a-entity gltf-model="#monk" fit="size:1.8;ground:true" position="-2.6 0 -4.8" rotation="0 45 0"></a-entity>
-<a-entity gltf-model="#monk" fit="size:1.8;ground:true" position="2.6 0 -4.8" rotation="0 -45 0"></a-entity>
+<a-entity light="type:ambient;intensity:1.7"></a-entity>
+<a-entity light="type:directional;intensity:1.6" position="2 6 4"></a-entity>
+<a-entity position="0.5 0 -2">
+  <a-entity sign="value:VIRTUAL REALITY;color:#7fff7f" position="-2.106 4.724 -4.84" rotation="11.51 -11.14 -1.73"></a-entity>
+  <a-entity sign="value:PIZZA;color:#ffa500" position="-0.447 0.711 -5.112" rotation="0 -10.09 0"></a-entity>
+  <a-entity environment="preset:forest;dressingVariance:5 20 5;lighting:none;lightPosition:90 180 90;playArea:1;groundColor:#3b9421;groundColor2:#499119;groundTexture:walkernoise;dressingColor:#226837;flatShading:true;skyType:atmosphere;ground:hills;groundYScale:50;horizonColor:#ffffff"></a-entity>
+  <a-entity gltf-model="#ruins" scale="26.472 30 26.472" position="1 1.148 6" rotation="-6.318 -50.22 0.921"></a-entity>
+  <a-entity animation="property:rotation;to:0 -360 0;dur:4000;loop:true;easing:linear"><a-entity gltf-model="#big" scale=".25 .25 .25" rotation="1 -80 -5" position="0 0 -3"></a-entity></a-entity>
+  <a-entity gltf-model="#monk" scale=".25 .25 .25" rotation="4.246 63.25 1.4" position="-4.424 .151 -4.17"></a-entity>
+  <a-entity gltf-model="#monk" scale=".25 .25 .25" rotation=".09 20.28 .445" position="-2.454 .151 -5.108"></a-entity>
+  <a-entity gltf-model="#monk" scale=".25 .25 .25" rotation="1.537 -35.06 .744" position="3.533 .151 -4.4"></a-entity>
+  <a-entity gltf-model="#monk" scale=".25 .25 .25" rotation="1.375 -91.85 -1.016" position="4.898 .151 -2.84"></a-entity>
+  <a-entity animation__scale="property:scale;dir:alternate;dur:800;easing:easeInSine;loop:true;to:1.2 1 1.2" animation__yoyo="property:rotation;dir:alternate;dur:1000;easing:easeInSine;loop:true;to:0 2 0"><a-entity gltf-model="#pie" scale=".85 .95 .85" rotation="0 90 -5" position="0 .5 -2"></a-entity></a-entity>
+</a-entity>
 </a-scene>
 </body>
 </html>
