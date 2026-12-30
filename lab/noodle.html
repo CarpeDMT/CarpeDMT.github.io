@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noodle arms</title>
+<meta name="claude:search" content="Noodle arms: a movement experiment by Julian Rojas. Swing your arms to run, jump and climb, with your hands in a headset or your thumbs on a phone.">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="lab.css">
+<style>
+html,body{overscroll-behavior:none}body{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}canvas{display:block;touch-action:none}
+#score{position:fixed;z-index:9;right:16px;top:16px;margin:0;background:#1d1216e6;padding:9px 16px;border-radius:99px;font-weight:600;font-variant-numeric:tabular-nums}
+.side{position:fixed;z-index:9;right:16px;top:70px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}.side button{background:#fff;color:#1d1216;border:0;border-radius:99px;font:600 15px "Work Sans",system-ui,sans-serif;min-height:44px;padding:8px 16px;cursor:pointer}.side button[hidden]{display:none}
+.note{pointer-events:none;transition:opacity .5s}.on .note{opacity:0}.thumb{display:none}@media(pointer:coarse){.thumb{display:inline}.mouse{display:none}.note{max-width:calc(100vw - 64px)}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html#lab">Back to the lab</a></div>
+<p id="score"></p>
+<div class="side"><button id="home" type="button">Start over</button><button id="tilt" type="button" hidden>Tilt to look</button></div>
+<div class="note"><h1>Noodle arms</h1><p>An experiment in moving with only your arms. <span class="thumb">Each thumb is an arm. Put one down high on the screen and drag it down to throw yourself forward, one side then the other. Flick both to jump, and drag sideways to turn. On a wall, keep swiping down to climb.</span><span class="mouse">In a headset, push off the ground and walls with your hands. With a mouse, press on the left or right half of the screen and drag down for each arm, drag sideways to turn, and use the arrow keys to turn too.</span> Slap all the bells. The movement is based on Gorilla Tag’s open-source code.</p></div>
+<script src="noodle.js"></script>
+</body>
+</html>
