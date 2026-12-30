@@ -10,7 +10,7 @@ const $ = q => document.querySelector(q), scene = new THREE.Scene(), cam = new T
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.xr.enabled = true; document.body.prepend(r.domElement); const canvas = r.domElement;
 navigator.xr?.isSessionSupported('immersive-vr').then(y => { if (!y) return; const b = VRButton.createButton(r); document.body.append(b); setTimeout(() => { b.style.left = 'auto'; b.style.right = '16px'; }, 200); }).catch(() => {});
 yard(scene); const touch = matchMedia('(pointer: coarse)').matches, vr = () => r.xr.isPresenting, UP = new THREE.Vector3(0, 1, 0), v3 = new THREE.Vector3(), ZERO = { x: 0, y: 0, z: 0 };
-const PHONE = { grip: true, jump: 1.3, top: 6.5, limit: .3 }, HEADSET = { grip: false, jump: 1.1, top: 6.5, limit: .4 }, me = player(PHONE);
+const PHONE = { grip: true, jump: 1.3, top: 6.5, limit: .3, slide: 5 }, HEADSET = { grip: false, jump: 1.2, top: 9, limit: .4, slide: .9 }, me = player(PHONE);
 
 // ---- sound
 let ac; const wake = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); } if (ac.state === 'suspended') ac.resume(); };
@@ -26,7 +26,7 @@ const S = new THREE.Vector3(), W = new THREE.Vector3(), T = new THREE.Vector3(),
 function drape(a, dt, head, yaw, aim) { // shoulder to hand, with two loose joints that sag and swing after them
   S.set(a.side * .19, -.24, .06).applyAxisAngle(UP, yaw).add(head); const h = me.hands[a.side < 0 ? 0 : 1]; a.at.copy(h.at); near(h.at.x, h.at.y, h.at.z);
   if (h.touching) { const n = near.n; a.n.lerp(T.set(...n), 1 - Math.exp(-dt * 25)).normalize(); Z.set(Math.sin(yaw), 0, Math.cos(yaw)); if (Math.abs(a.n.y) < .7) Z.set(0, -1, 0); Z.addScaledVector(a.n, -Z.dot(a.n)).normalize(); X.crossVectors(a.n, Z); Q.setFromRotationMatrix(M4.makeBasis(X, a.n, Z)); a.at.addScaledVector(a.n, -.012); } else Q.copy(aim);
-  a.q.slerp(Q, fresh ? 1 : 1 - Math.exp(-dt * 22)); a.hand.quaternion.copy(a.q); a.hand.position.copy(a.at); W.set(0, .005, .07).applyQuaternion(a.q).add(a.at);
+  a.q.slerp(Q, fresh ? 1 : 1 - Math.exp(-dt * 22)); a.hand.quaternion.copy(a.q); a.hand.position.copy(a.at); a.fist = (a.fist || 0) + ((h.held ? 1 : 0) - (a.fist || 0)) * (1 - Math.exp(-dt * 30)); a.hand.scale.set(1 + a.fist * .12, 1 + a.fist * .3, 1 - a.fist * .3); W.set(0, .005, .07).applyQuaternion(a.q).add(a.at);
   const m = Math.ceil(dt / .012) || 1, k = dt / m; a.mid.forEach((j, i) => { for (let s = 0; s < m; s++) { T.lerpVectors(S, W, (i + 1) / 3); T.y -= .05; T.x += a.side * .07 * Math.cos(yaw); T.z -= a.side * .07 * Math.sin(yaw); if (fresh) j.p.copy(T); T.sub(j.p).multiplyScalar(210); j.v.addScaledVector(T, k).multiplyScalar(Math.exp(-13 * k)); j.p.addScaledVector(j.v, k); } if (j.p.distanceTo(T.lerpVectors(S, W, (i + 1) / 3)) > .5) j.p.copy(T); }); a.tube.bend(S, a.mid[0].p, a.mid[1].p, W);
 }
 
@@ -51,9 +51,9 @@ r.xr.addEventListener('sessionend', () => { Object.assign(me.tune, PHONE); yaw =
 r.xr.setFoveation?.(1); let cold = true;
 function headset(dt, frame) {
   const pose = frame?.getViewerPose(r.xr.getReferenceSpace()); if (!pose) return; const p = pose.transform.position, o = pose.transform.orientation; local.head.set(p.x, p.y, p.z);
-  const stick = grips.find(g => g.src?.handedness === 'right')?.src?.gamepad?.axes?.[2] || 0; if (Math.abs(stick) > .6 && !snapped) { snapped = true; const a = -Math.sign(stick) * Math.PI / 4, h = local.head.clone().applyAxisAngle(UP, rigYaw); rigYaw += a; const n = local.head.clone().applyAxisAngle(UP, rigYaw); me.pos.x += h.x - n.x; me.pos.z += h.z - n.z; me.turn(a); me.hands.forEach((g, i) => { v3.copy(g.at).sub(me.head).applyAxisAngle(UP, a).add(me.head); Object.assign(g.at, { x: v3.x, y: v3.y, z: v3.z }); g.touching = false; }); } if (Math.abs(stick) < .3) snapped = false;
+  const stick = grips.find(g => g.src?.handedness === 'right')?.src?.gamepad?.axes?.[2] || 0; if (Math.abs(stick) > .6 && !snapped) { snapped = true; const a = -Math.sign(stick) * Math.PI / 4, h = local.head.clone().applyAxisAngle(UP, rigYaw); rigYaw += a; const n = local.head.clone().applyAxisAngle(UP, rigYaw); me.pos.x += h.x - n.x; me.pos.z += h.z - n.z; me.turn(a); me.hands.forEach(g => { if (g.held) return; v3.copy(g.at).sub(me.head).applyAxisAngle(UP, a).add(me.head); Object.assign(g.at, { x: v3.x, y: v3.y, z: v3.z }); g.touching = false; }); } if (Math.abs(stick) < .3) snapped = false;
   const rel = q => { const w = q.clone().applyAxisAngle(UP, rigYaw); return { x: w.x, y: w.y, z: w.z }; }, head = rel(local.head), hands = [null, null];
-  for (const g of grips) { const i = g.src?.handedness === 'left' ? 0 : g.src?.handedness === 'right' ? 1 : -1; if (i < 0 || !g.visible) continue; g.updateMatrix(); hands[i] = { ...rel(v3.set(0, 0, -.06).applyMatrix4(g.matrix)), on: true }; aims[i].copy(g.quaternion).premultiply(Q.setFromAxisAngle(UP, rigYaw)).multiply(Q.setFromAxisAngle(X.set(1, 0, 0), -.5)); }
+  for (const g of grips) { const i = g.src?.handedness === 'left' ? 0 : g.src?.handedness === 'right' ? 1 : -1; if (i < 0 || !g.visible) continue; g.updateMatrix(); hands[i] = { ...rel(v3.set(0, 0, -.06).applyMatrix4(g.matrix)), on: true, squeeze: (g.src.gamepad?.buttons?.[1]?.value || 0) > .45 }; aims[i].copy(g.quaternion).premultiply(Q.setFromAxisAngle(UP, rigYaw)).multiply(Q.setFromAxisAngle(X.set(1, 0, 0), -.5)); }
   hands.forEach((h, i) => { if (!h) hands[i] = { x: head.x + (i ? .25 : -.25), y: head.y - .5, z: head.z - .1, on: false }; });
   if (cold) { cold = false; fresh = true; me.pos.x = me.head.x - head.x; me.pos.z = me.head.z - head.z; me.pos.y = Math.max(me.head.y, FLOOR) - head.y; me.reset(head, hands); }
   me.step(dt, head, hands); rig.position.set(me.pos.x, me.pos.y, me.pos.z); rig.rotation.y = rigYaw; v3.set(0, 0, -1).applyQuaternion(Q.set(o.x, o.y, o.z, o.w)); yaw = rigYaw + Math.atan2(-v3.x, -v3.z);
@@ -82,8 +82,8 @@ function home() { const h = vr() ? { x: me.head.x - me.pos.x, y: me.head.y - me.
 const size = () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); }; addEventListener('resize', size); size(); home();
 const ticks = new THREE.Clock(); let T0 = 0;
 r.setAnimationLoop((_, frame) => {
-  const dt = Math.min(ticks.getDelta(), .05); T0 += dt; const was = me.hands.map(h => h.touching); if (vr()) headset(dt, frame); else handheld(dt);
-  me.hands.forEach((h, i) => { if (h.touching && !was[i]) { thud(h.plant); buzz(i, .15 + h.plant * .3); } }); if (me.pos.y < -20) home();
+  const dt = Math.min(ticks.getDelta(), .05); T0 += dt; const was = me.hands.map(h => h.touching), had = me.hands.map(h => h.held); if (vr()) headset(dt, frame); else handheld(dt);
+  me.hands.forEach((h, i) => { if (h.held && !had[i]) { thud(h.plant); buzz(i, .8); } else if (h.touching && !was[i]) { thud(h.plant); buzz(i, .15 + h.plant * .3); } }); if (me.pos.y < -20) home();
   arms.forEach((a, i) => drape(a, dt, me.head, yaw, aims[i])); fresh = false; ring(dt, T0); score(); wrist.visible = vr(); r.render(scene, cam);
 });
-Object.assign(window, { me, renderer: r, facts: () => ({ pos: { ...me.head }, vel: { ...me.vel }, touching: me.hands.map(h => h.touching), got, clock, yaw, vr: vr(), calls: r.info.render.calls, tris: r.info.render.triangles }), put: (x, y, z, a = 0) => { Object.assign(me.pos, { x, y, z }); yaw = a; me.reset(ZERO, hand); fresh = true; } }); window.ready = true;
+Object.assign(window, { me, renderer: r, facts: () => ({ pos: { ...me.head }, vel: { ...me.vel }, touching: me.hands.map(h => h.touching), held: me.hands.map(h => h.held), got, clock, yaw, vr: vr(), calls: r.info.render.calls, tris: r.info.render.triangles }), put: (x, y, z, a = 0) => { Object.assign(me.pos, { x, y, z }); yaw = a; me.reset(ZERO, hand); fresh = true; } }); window.ready = true;
