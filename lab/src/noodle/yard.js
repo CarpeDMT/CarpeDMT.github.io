@@ -3,9 +3,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { shapes, box, post } from './solid.js';
 // A place to throw yourself around: stumps to hop, a gully to bounce between, mushrooms to climb and a tower at the end.
 const PINK = '#ff9fb2', TOM = '#e8543a', CREAM = '#ffe9c9', MINT = '#7fc9a4', PLUM = '#7a4a78', GOLD = '#f6b73c';
-export const bells = [];
+export const bells = [], MIRROR = { x: 3.2, z: .8, turn: -.82 };
 const bell = (x, y, z) => bells.push(new THREE.Vector3(x, y, z)), shroom = (x, z, h, r, c = TOM) => { post(x, h / 2, z, .34 + h * .025, h, CREAM); post(x, h + .22, z, r, .44, c, r * .42); };
 function layout() {
+  // the mirror's frame, beside the start
+  box(MIRROR.x, 1.36, MIRROR.z, 2.5, 2.72, .14, MIRROR.turn, GOLD);
   // the edge: a ring of slabs
   for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, h = 7 + (i * 7 % 5) * 1.3; box(Math.sin(a) * 31, h / 2, Math.cos(a) * 31, 7.8, h, 2.4, a, i % 2 ? PLUM : '#91567f'); }
   // stumps straight ahead, each a bit higher
